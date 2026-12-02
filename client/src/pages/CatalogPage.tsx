@@ -273,6 +273,58 @@ export const CatalogPage: React.FC = () => {
 
         {/* Dataset Cards Grid */}
         <div className="flex-1 min-w-0">
+          {/* Desktop Result Summary & Active Filter Chips */}
+          <div className="hidden md:flex flex-wrap items-center justify-between gap-3 mb-4 bg-white px-4 py-3 rounded-xl border border-slate-200/80 shadow-xs">
+            <div className="flex items-center gap-2 flex-wrap text-xs">
+              <span className="text-slate-500">
+                Menampilkan <strong className="text-[#0C1D36]">{datasets.length}</strong> dari{' '}
+                <strong className="text-[#0C1D36]">{meta.total}</strong> dataset
+              </span>
+              {q && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-[#1A3BAF] font-semibold">
+                  Kata kunci: "{q}"
+                  <button type="button" onClick={() => updateFilter('q', '')} aria-label="Hapus kata kunci">
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
+              {category && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-[#1A3BAF] font-semibold">
+                  Kategori: {category}
+                  <button type="button" onClick={() => updateFilter('category', '')} aria-label="Hapus kategori">
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
+              {format && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-[#1A3BAF] font-semibold">
+                  Format: {format}
+                  <button type="button" onClick={() => updateFilter('format', '')} aria-label="Hapus format">
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
+              {accessType && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-[#1A3BAF] font-semibold">
+                  Akses: {accessType === 'public' ? 'Publik' : 'Terbatas'}
+                  <button type="button" onClick={() => updateFilter('access_type', '')} aria-label="Hapus akses">
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              )}
+            </div>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="text-xs font-semibold text-[#1A3BAF] hover:underline flex items-center gap-1"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Reset Filter</span>
+              </button>
+            )}
+          </div>
+
           {isLoading ? (
             <div className="py-24">
               <LoadingSpinner label="Memuat data katalog geospasial..." />

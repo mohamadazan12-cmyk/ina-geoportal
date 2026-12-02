@@ -154,7 +154,7 @@ export const ToolsGISPage: React.FC = () => {
           type="button"
           onClick={() => navigate('/lainnya')}
           aria-label="Kembali ke menu Lainnya"
-          className="w-10 h-10 rounded-full bg-white border border-slate-200 shadow-xs flex items-center justify-center text-slate-700 hover:text-[#1A3BAF] active:scale-95 transition-transform"
+          className="lg:hidden w-10 h-10 rounded-full bg-white border border-slate-200 shadow-xs flex items-center justify-center text-slate-700 hover:text-[#1A3BAF] active:scale-95 transition-transform"
         >
           <ChevronLeft className="w-5 h-5 stroke-[2.2]" />
         </button>
