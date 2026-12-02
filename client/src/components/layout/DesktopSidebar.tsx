@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import {
   Compass,
@@ -30,6 +31,12 @@ interface NavItem {
   label: string;
   icon: React.ComponentType<{ className?: string }>;
   matchPaths?: string[];
+}
+
+interface TooltipState {
+  label: string;
+  top: number;
+  left: number;
 }
 
 const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
@@ -65,6 +72,23 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
 }) => {
   const { user, isAuthenticated } = useAuthStore();
   const location = useLocation();
+  const [tooltip, setTooltip] = useState<TooltipState | null>(null);
+
+  useEffect(() => {
+    setTooltip(null);
+  }, [collapsed, location.pathname]);
+
+  const showTooltip = (el: HTMLElement, label: string) => {
+    if (!collapsed) return;
+    const rect = el.getBoundingClientRect();
+    setTooltip({
+      label,
+      top: rect.top + rect.height / 2,
+      left: rect.right + 12,
+    });
+  };
+
+  const hideTooltip = () => setTooltip(null);
 
   const isItemActive = (item: NavItem) => {
     if (item.to === '/') {
@@ -79,7 +103,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
   return (
     <aside
       aria-label="Navigasi Sidebar Desktop"
-      className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen bg-[#00162A] border-r border-[#0E2742] z-40 transition-all duration-200 ease-out select-none ${
+      className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen bg-[#00162A] border-r border-[#0E2742] z-40 transition-all duration-200 ease-out select-none overflow-x-hidden ${
         collapsed ? 'w-[72px]' : 'w-[248px]'
       }`}
     >
@@ -90,7 +114,10 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
         }`}
       >
         {!collapsed && (
-          <Link to="/" className="flex items-center gap-2.5 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1777FF] rounded-lg">
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1777FF] rounded-lg"
+          >
             <div className="w-9 h-9 rounded-full border-2 border-[#BFB709] bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
               <img
                 src={garudaLogo}
@@ -99,11 +126,9 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
               />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-[15px] text-white tracking-tight truncate">
-                  INA-GEOPORTAL
-                </span>
-              </div>
+              <span className="block font-extrabold text-[15px] text-white tracking-tight truncate">
+                INA-GEOPORTAL
+              </span>
               <span className="block text-[10px] font-semibold text-[#8EA4BC] uppercase tracking-wider truncate">
                 Portal Geospasial RI
               </span>
@@ -114,7 +139,11 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
         {collapsed && (
           <Link
             to="/"
-            title="INA-GEOPORTAL"
+            aria-label="INA-GEOPORTAL"
+            onMouseEnter={(e) => showTooltip(e.currentTarget, 'INA-GEOPORTAL')}
+            onMouseLeave={hideTooltip}
+            onFocus={(e) => showTooltip(e.currentTarget, 'INA-GEOPORTAL')}
+            onBlur={hideTooltip}
             className="w-9 h-9 rounded-full border-2 border-[#BFB709] bg-white flex items-center justify-center overflow-hidden shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1777FF]"
           >
             <img src={bigLogo} alt="BIG" className="w-6 h-6 object-contain" />
@@ -136,29 +165,32 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
 
       {/* Expand button when collapsed */}
       {collapsed && (
-        <div className="px-2 pt-2.5 flex justify-center">
+        <div className="pt-2.5 pb-1 flex justify-center shrink-0">
           <button
             type="button"
             onClick={onToggleCollapse}
             aria-label="Luaskan Sidebar"
-            title="Luaskan Sidebar"
-            className="w-10 h-8 rounded-lg flex items-center justify-center text-[#9AB0C7] hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1777FF] transition-colors"
+            onMouseEnter={(e) => showTooltip(e.currentTarget, 'Luaskan Sidebar')}
+            onMouseLeave={hideTooltip}
+            onFocus={(e) => showTooltip(e.currentTarget, 'Luaskan Sidebar')}
+            onBlur={hideTooltip}
+            className="w-10 h-9 rounded-xl flex items-center justify-center text-[#9AB0C7] hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1777FF] transition-colors"
           >
-            <PanelLeftOpen className="w-4 h-4" />
+            <PanelLeftOpen className="w-[18px] h-[18px]" />
           </button>
         </div>
       )}
 
       {/* Navigation Groups */}
-      <nav className="flex-1 overflow-y-auto py-4 px-2.5 space-y-5">
+      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-2.5 px-2.5 space-y-3">
         {NAV_GROUPS.map((group) => (
-          <div key={group.title} className="space-y-1">
+          <div key={group.title} className="space-y-0.5">
             {!collapsed ? (
               <div className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#738CA6]">
                 {group.title}
               </div>
             ) : (
-              <div className="mx-3 border-t border-[#112C4A] my-1" />
+              <div className="mx-auto w-6 border-t border-[#112C4A] my-1.5" />
             )}
 
             {group.items.map((item) => {
@@ -168,9 +200,12 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  title={collapsed ? item.label : undefined}
-                  className={`group relative flex items-center h-10 rounded-xl text-[13px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1777FF] ${
-                    collapsed ? 'justify-center px-0' : 'gap-3 px-3'
+                  onMouseEnter={(e) => showTooltip(e.currentTarget, item.label)}
+                  onMouseLeave={hideTooltip}
+                  onFocus={(e) => showTooltip(e.currentTarget, item.label)}
+                  onBlur={hideTooltip}
+                  className={`group flex items-center h-9 rounded-xl text-[13px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1777FF] ${
+                    collapsed ? 'w-10 mx-auto justify-center px-0' : 'gap-3 px-3'
                   } ${
                     active
                       ? 'bg-[#1777FF] text-white font-semibold shadow-sm'
@@ -184,13 +219,6 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
                   />
 
                   {!collapsed && <span className="truncate">{item.label}</span>}
-
-                  {/* Tooltip when collapsed */}
-                  {collapsed && (
-                    <span className="pointer-events-none absolute left-full ml-3 px-2.5 py-1.5 rounded-lg bg-[#00162A] border border-[#1E3B5A] text-white text-xs font-medium whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-xl z-50">
-                      {item.label}
-                    </span>
-                  )}
                 </NavLink>
               );
             })}
@@ -203,9 +231,12 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
         {isAuthenticated && user ? (
           <Link
             to="/profile"
-            title={collapsed ? `Profil: ${user.name}` : undefined}
-            className={`group relative flex items-center rounded-xl p-2 hover:bg-white/10 border border-transparent hover:border-[#1E3B5A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1777FF] transition-all ${
-              collapsed ? 'justify-center' : 'justify-between gap-2.5'
+            onMouseEnter={(e) => showTooltip(e.currentTarget, `Profil: ${user.name}`)}
+            onMouseLeave={hideTooltip}
+            onFocus={(e) => showTooltip(e.currentTarget, `Profil: ${user.name}`)}
+            onBlur={hideTooltip}
+            className={`group flex items-center rounded-xl hover:bg-white/10 border border-transparent hover:border-[#1E3B5A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1777FF] transition-all ${
+              collapsed ? 'w-10 h-10 mx-auto justify-center p-0' : 'justify-between gap-2.5 p-2'
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -232,30 +263,36 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
               )}
             </div>
             {!collapsed && <ChevronRight className="w-3.5 h-3.5 text-[#8EA4BC] shrink-0" />}
-            {collapsed && (
-              <span className="pointer-events-none absolute left-full ml-3 px-2.5 py-1.5 rounded-lg bg-[#00162A] border border-[#1E3B5A] text-white text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-xl z-50">
-                Profil: {user.name}
-              </span>
-            )}
           </Link>
         ) : (
           <Link
             to="/login"
-            title={collapsed ? 'Masuk Akun' : undefined}
-            className={`group relative flex items-center rounded-xl bg-[#1777FF] hover:bg-[#1366DF] text-white text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
-              collapsed ? 'justify-center h-10 w-full' : 'justify-center gap-2 h-10 px-3'
+            onMouseEnter={(e) => showTooltip(e.currentTarget, 'Masuk / Daftar')}
+            onMouseLeave={hideTooltip}
+            onFocus={(e) => showTooltip(e.currentTarget, 'Masuk / Daftar')}
+            onBlur={hideTooltip}
+            className={`group flex items-center rounded-xl bg-[#1777FF] hover:bg-[#1366DF] text-white text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
+              collapsed ? 'w-10 h-10 mx-auto justify-center' : 'justify-center gap-2 h-10 px-3'
             }`}
           >
-            {collapsed ? <User className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
+            {collapsed ? <User className="w-[18px] h-[18px]" /> : <LogIn className="w-4 h-4" />}
             {!collapsed && <span>Masuk / Daftar</span>}
-            {collapsed && (
-              <span className="pointer-events-none absolute left-full ml-3 px-2.5 py-1.5 rounded-lg bg-[#00162A] border border-[#1E3B5A] text-white text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-xl z-50">
-                Masuk / Daftar
-              </span>
-            )}
           </Link>
         )}
       </div>
+
+      {/* Portal Tooltip for Collapsed State (prevents overflow inside scroll container) */}
+      {collapsed && tooltip && typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="tooltip"
+            style={{ top: tooltip.top, left: tooltip.left }}
+            className="pointer-events-none fixed -translate-y-1/2 px-2.5 py-1.5 rounded-lg bg-[#00162A] border border-[#1E3B5A] text-white text-xs font-medium whitespace-nowrap shadow-xl z-[9999]"
+          >
+            {tooltip.label}
+          </div>,
+          document.body
+        )}
     </aside>
   );
 };
