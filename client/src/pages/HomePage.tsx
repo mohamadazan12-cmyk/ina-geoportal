@@ -123,7 +123,7 @@ export const HomePage: React.FC = () => {
   });
 
   return (
-    <div className="w-full flex flex-col items-center px-4 pt-4 pb-8 md:px-8 md:pt-8 md:pb-16 select-none">
+    <div className="w-full flex flex-col items-center px-4 pt-4 pb-8 md:px-8 md:pt-8 md:pb-16 lg:px-8 lg:pt-6 lg:pb-10 xl:px-10 select-none">
       {/* 1. Top Tab Switcher (Frame 1 in Figma 65:526 & 231:1168: width 362px, height 55px, rounded-lg, bg #D9D9D9) */}
       <div className="w-full max-w-[362px] md:max-w-[420px] h-[55px] md:h-[58px] bg-[#D9D9D9] rounded-lg p-[5px] flex items-center justify-between gap-1 shadow-inner">
         <button
@@ -155,7 +155,7 @@ export const HomePage: React.FC = () => {
         /* ================= TAB 1: PENCARIAN DATA (Figma 65:525) ================= */
         <>
           {/* 2. Hero Card (Rectangle 9 in Figma: width 362px, min-height 299px, bg #0C1D36, rounded-lg) */}
-          <div className="w-full max-w-[362px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl bg-[#0C1D36] rounded-xl md:rounded-2xl p-5 md:p-10 lg:p-12 mt-4 md:mt-8 text-white flex flex-col justify-between shadow-md md:shadow-xl transition-all">
+          <div className="w-full max-w-[362px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl bg-[#0C1D36] lg:bg-[#00162A] rounded-xl md:rounded-2xl p-5 md:p-10 lg:p-9 xl:p-11 mt-4 md:mt-8 lg:mt-6 text-white flex flex-col justify-between shadow-md md:shadow-xl transition-all">
             <div className="flex flex-col max-w-3xl">
               {/* Badge: Portal Berbagi Data Geospasial */}
               <div className="inline-flex items-center gap-2 bg-white text-[#1E1E1E] px-3.5 py-1.5 rounded-full w-max text-xs font-normal shadow-sm mb-3 md:mb-4">
@@ -247,12 +247,12 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* 3. Statistics Cards (Frame 52 & Frame 53 in Figma: 2 cards mobile, 4 cards desktop) */}
-          <div className="w-full max-w-[362px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mt-4 md:mt-8">
+          <div className="w-full max-w-[362px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 lg:gap-5 xl:gap-6 mt-4 md:mt-8 lg:mt-6">
             {/* Card 1: Simpul Jaringan Terhubung */}
             <button
               type="button"
               onClick={() => setActiveTab('simpul')}
-              className="bg-white rounded-xl h-[87px] md:h-[110px] flex flex-col items-center justify-center p-2 md:p-4 text-center shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-slate-100 hover:shadow-md transition-all active:scale-98"
+              className="bg-white rounded-xl h-[87px] md:h-[110px] lg:h-auto lg:min-h-[112px] flex flex-col items-center justify-center p-2 md:p-4 lg:py-4 lg:px-3 text-center shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-slate-100 hover:shadow-md hover:border-[#1777FF]/30 transition-all active:scale-98"
             >
               <span className="text-[#1E1E1E] font-bold text-[28px] md:text-[34px] leading-tight">
                 {stats?.totalNodes ? formatNumber(stats.totalNodes) : '476'}
@@ -266,7 +266,7 @@ export const HomePage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/katalog')}
-              className="bg-white rounded-xl h-[87px] md:h-[110px] flex flex-col items-center justify-center p-2 md:p-4 text-center shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-slate-100 hover:shadow-md transition-all active:scale-98"
+              className="bg-white rounded-xl h-[87px] md:h-[110px] lg:h-auto lg:min-h-[112px] flex flex-col items-center justify-center p-2 md:p-4 lg:py-4 lg:px-3 text-center shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-slate-100 hover:shadow-md hover:border-[#1777FF]/30 transition-all active:scale-98"
             >
               <span className="text-[#1E1E1E] font-bold text-[28px] md:text-[34px] leading-tight">
                 {stats?.totalDatasets ? (stats.totalDatasets > 50 ? formatNumber(stats.totalDatasets) : '16.329') : '16.329'}
@@ -277,7 +277,7 @@ export const HomePage: React.FC = () => {
             </button>
 
             {/* Card 3: Cakupan Nasional (Desktop only) */}
-            <div className="hidden md:flex bg-white rounded-xl h-[110px] flex-col items-center justify-center p-4 text-center shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-slate-100 hover:shadow-md transition-all">
+            <div className="hidden md:flex bg-white rounded-xl h-[110px] lg:h-auto lg:min-h-[112px] flex-col items-center justify-center p-4 lg:py-4 lg:px-3 text-center shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-slate-100 hover:shadow-md transition-all">
               <span className="text-[#1E1E1E] font-bold text-[34px] leading-tight">
                 38
               </span>
@@ -287,7 +287,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Card 4: Web Service OGC (Desktop only) */}
-            <div className="hidden md:flex bg-white rounded-xl h-[110px] flex-col items-center justify-center p-4 text-center shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-slate-100 hover:shadow-md transition-all">
+            <div className="hidden md:flex bg-white rounded-xl h-[110px] lg:h-auto lg:min-h-[112px] flex-col items-center justify-center p-4 lg:py-4 lg:px-3 text-center shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-slate-100 hover:shadow-md transition-all">
               <span className="text-[#1E1E1E] font-bold text-[34px] leading-tight">
                 100%
               </span>
@@ -298,7 +298,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* 4. Quick Access Feature Cards (Desktop Layout Extension) */}
-          <div className="hidden md:grid md:grid-cols-4 gap-6 w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl mt-8">
+          <div className="hidden md:grid md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-5 xl:gap-6 w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl mt-8 lg:mt-6">
             <button
               type="button"
               onClick={() => navigate('/katalog')}
@@ -389,16 +389,16 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* 5. Thematic Categories Strip (Desktop Only - Inspired by Reference Portal) */}
-          <div className="hidden lg:block w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl mt-8 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
+          <div className="hidden lg:block w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl mt-6 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-bold text-[#0C1D36]">Eksplorasi Tema Geospasial</h2>
+                <h2 className="text-base font-bold text-[#00162A]">Eksplorasi Tema Geospasial</h2>
                 <p className="text-xs text-[#717171]">Akses cepat dataset berdasarkan kategori tematik nasional</p>
               </div>
               <button
                 type="button"
                 onClick={() => navigate('/katalog')}
-                className="text-xs font-semibold text-[#1A3BAF] hover:underline flex items-center gap-1"
+                className="text-xs font-semibold text-[#1777FF] hover:underline flex items-center gap-1"
               >
                 <span>Semua Kategori</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -417,9 +417,9 @@ export const HomePage: React.FC = () => {
                   key={theme.label}
                   type="button"
                   onClick={() => navigate(`/katalog?q=${encodeURIComponent(theme.query)}`)}
-                  className="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/80 border border-slate-200/80 hover:border-[#1A3BAF]/40 text-left transition-all group"
+                  className="px-3.5 py-3 rounded-xl bg-slate-50 hover:bg-[#1777FF]/8 border border-slate-200/80 hover:border-[#1777FF]/40 text-left transition-all group"
                 >
-                  <span className="block text-xs font-bold text-[#1E1E1E] group-hover:text-[#1A3BAF] truncate">
+                  <span className="block text-xs font-bold text-[#1E1E1E] group-hover:text-[#1777FF] truncate">
                     {theme.label}
                   </span>
                   <span className="block text-[10px] text-[#717171] mt-0.5">

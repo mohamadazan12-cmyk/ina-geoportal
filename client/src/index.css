@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Desktop-only design tokens (>= 1024px) */
+@media (min-width: 1024px) {
+  :root {
+    --ina-desktop-sidebar-bg: #00162A;
+    --ina-desktop-sidebar-active-bg: #1777FF;
+    --ina-desktop-sidebar-active-text: #FFFFFF;
+    --ina-desktop-sidebar-inactive: #A8BCD0;
+    --ina-desktop-header-bg: #FFFFFF;
+    --ina-desktop-page-bg: #ECECEC;
+  }
+}
+
 /* Leaflet Container Overrides */
 .leaflet-container {
   width: 100%;

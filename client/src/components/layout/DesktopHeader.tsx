@@ -78,29 +78,29 @@ export const DesktopHeader: React.FC = () => {
   };
 
   return (
-    <header className="hidden lg:flex h-16 sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-6 items-center justify-between gap-4 select-none shrink-0">
+    <header className="hidden lg:flex h-16 sticky top-0 z-30 bg-white border-b border-slate-200/90 px-5 xl:px-6 items-center justify-between gap-3 xl:gap-4 select-none shrink-0">
       {/* Left: Page Title & Breadcrumb */}
-      <div className="flex items-center gap-3 min-w-0">
-        <div className="flex items-center gap-1.5 text-xs text-slate-500">
-          <Link to="/" className="hover:text-[#1A3BAF] font-medium transition-colors">
+      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+        <div className="flex items-center gap-1.5 text-xs text-slate-500 min-w-0">
+          <Link to="/" className="hover:text-[#1777FF] font-medium transition-colors whitespace-nowrap shrink-0">
             Ina-Geoportal
           </Link>
           {meta.section && (
             <>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-slate-500 hidden xl:inline">{meta.section}</span>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400 hidden xl:inline" />
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400 hidden xl:inline shrink-0" />
+              <span className="text-slate-500 hidden xl:inline whitespace-nowrap shrink-0">{meta.section}</span>
             </>
           )}
-          <span className="font-bold text-[#0C1D36] truncate">{meta.title}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <span className="font-bold text-[#00162A] truncate">{meta.title}</span>
         </div>
       </div>
 
       {/* Right: Quick Search + Webmap CTA + Auth */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5 xl:gap-3 shrink-0">
         {/* Global Quick Search */}
-        <form onSubmit={handleQuickSearch} className="relative w-64 xl:w-80">
-          <div className="h-9 bg-slate-100/80 hover:bg-slate-100 focus-within:bg-white rounded-lg border border-slate-200/80 focus-within:border-[#1A3BAF] flex items-center px-3 transition-all">
+        <form onSubmit={handleQuickSearch} className="relative w-48 xl:w-60 2xl:w-72">
+          <div className="h-9 bg-slate-100/80 hover:bg-slate-100 focus-within:bg-white rounded-lg border border-slate-200/80 focus-within:border-[#1777FF] flex items-center px-3 transition-all">
             <Search className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
             <input
               type="text"
@@ -116,7 +116,7 @@ export const DesktopHeader: React.FC = () => {
         {!isWebmap && (
           <Link
             to="/webmap"
-            className="h-9 px-3.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1A3BAF] text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
+            className="h-9 px-3 xl:px-3.5 rounded-lg bg-[#1777FF]/10 hover:bg-[#1777FF]/15 text-[#1777FF] text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
           >
             <Map className="w-3.5 h-3.5" />
             <span>Peta Interaktif</span>
@@ -201,13 +201,13 @@ export const DesktopHeader: React.FC = () => {
           <div className="flex items-center gap-2">
             <Link
               to="/login"
-              className="h-9 px-3.5 rounded-lg border border-slate-200 hover:border-[#1A3BAF] text-xs font-semibold text-slate-700 hover:text-[#1A3BAF] flex items-center transition-colors"
+              className="h-9 px-3.5 rounded-lg border border-slate-200 hover:border-[#1777FF] text-xs font-semibold text-slate-700 hover:text-[#1777FF] flex items-center transition-colors"
             >
               Masuk
             </Link>
             <Link
               to="/register"
-              className="h-9 px-3.5 rounded-lg bg-[#1A3BAF] hover:bg-[#153096] text-white text-xs font-semibold flex items-center shadow-xs transition-colors"
+              className="h-9 px-3.5 rounded-lg bg-[#1777FF] hover:bg-[#1366DF] text-white text-xs font-semibold flex items-center shadow-xs transition-colors"
             >
               Daftar
             </Link>
