@@ -1,51 +1,95 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { FigmaHeader } from '../figma/FigmaHeader';
 import { FigmaBottomNav } from '../figma/FigmaBottomNav';
 import { DesktopNavbar } from './DesktopNavbar';
+import { DesktopSidebar } from './DesktopSidebar';
+import { DesktopHeader } from './DesktopHeader';
 import { Footer } from './Footer';
 import { ErrorBoundary } from '../common/ErrorBoundary';
+
+const SIDEBAR_STORAGE_KEY = 'ina_desktop_sidebar_collapsed';
 
 export const AppLayout: React.FC = () => {
   const location = useLocation();
   const isWebmap = location.pathname === '/webmap';
 
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleToggleSidebar = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  // Notify Leaflet and other responsive containers when sidebar toggles
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [sidebarCollapsed]);
+
   return (
-    <div className="min-h-screen bg-[#F1F7FA] flex flex-col antialiased">
+    <div className="min-h-screen bg-[#F1F7FA] flex flex-col lg:flex-row antialiased overflow-x-hidden">
       {/* Mobile Top Navigation (only < md / < 768px) */}
       <div className="md:hidden w-full max-w-[430px] mx-auto bg-white border-x border-slate-200 shadow-xs">
         <FigmaHeader />
       </div>
 
-      {/* Desktop & Tablet Top Navigation (only >= md / >= 768px) */}
-      <div className="hidden md:block w-full">
+      {/* Tablet Top Navigation (only md to < lg / 768px-1023px) */}
+      <div className="hidden md:block lg:hidden w-full">
         <DesktopNavbar />
       </div>
 
-      {/* Main Content Area */}
-      <main
-        className={`flex-1 flex flex-col relative ${
-          isWebmap
-            ? 'h-[calc(100vh-144px)] md:h-[calc(100vh-72px)] overflow-hidden w-full'
-            : 'w-full max-w-[430px] md:max-w-none mx-auto border-x md:border-x-0 border-slate-200'
-        }`}
-      >
-        <ErrorBoundary>
-          <Outlet />
-        </ErrorBoundary>
-      </main>
+      {/* Desktop Collapsible Left Sidebar (only >= lg / >= 1024px) */}
+      <DesktopSidebar
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={handleToggleSidebar}
+      />
 
-      {/* Mobile Bottom Navigation (only < md / < 768px) */}
-      <div className="md:hidden w-full max-w-[430px] mx-auto sticky bottom-0 z-30 border-x border-slate-200 shadow-md">
-        <FigmaBottomNav />
-      </div>
+      {/* Right Content Shell (Desktop Header + Main + Footer) */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Consistent Desktop Header (>= lg / >= 1024px) */}
+        <DesktopHeader />
 
-      {/* Desktop Footer (only >= md and non-webmap) */}
-      {!isWebmap && (
-        <div className="hidden md:block w-full">
-          <Footer />
+        {/* Main Content Area */}
+        <main
+          className={`flex-1 flex flex-col relative ${
+            isWebmap
+              ? 'h-[calc(100vh-144px)] md:h-[calc(100vh-72px)] lg:h-[calc(100vh-64px)] overflow-hidden w-full'
+              : 'w-full max-w-[430px] md:max-w-none mx-auto border-x md:border-x-0 border-slate-200'
+          }`}
+        >
+          <ErrorBoundary>
+            <Outlet />
+          </ErrorBoundary>
+        </main>
+
+        {/* Mobile Bottom Navigation (only < md / < 768px) */}
+        <div className="md:hidden w-full max-w-[430px] mx-auto sticky bottom-0 z-30 border-x border-slate-200 shadow-md">
+          <FigmaBottomNav />
         </div>
-      )}
+
+        {/* Desktop & Tablet Footer (>= md and non-webmap) */}
+        {!isWebmap && (
+          <div className="hidden md:block w-full">
+            <Footer />
+          </div>
+        )}
+      </div>
     </div>
   );
 };

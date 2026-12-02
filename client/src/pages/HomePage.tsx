@@ -125,11 +125,11 @@ export const HomePage: React.FC = () => {
   return (
     <div className="w-full flex flex-col items-center px-4 pt-4 pb-8 md:px-8 md:pt-8 md:pb-16 select-none">
       {/* 1. Top Tab Switcher (Frame 1 in Figma 65:526 & 231:1168: width 362px, height 55px, rounded-lg, bg #D9D9D9) */}
-      <div className="w-full max-w-[362px] md:max-w-[420px] h-[55px] md:h-[58px] bg-[#D9D9D9] rounded-lg p-[5px] flex items-center justify-between shadow-inner">
+      <div className="w-full max-w-[362px] md:max-w-[420px] h-[55px] md:h-[58px] bg-[#D9D9D9] rounded-lg p-[5px] flex items-center justify-between gap-1 shadow-inner">
         <button
           type="button"
           onClick={() => setActiveTab('data')}
-          className={`w-[171px] md:w-[200px] h-[44px] md:h-[48px] rounded-lg text-sm font-medium transition-all flex items-center justify-center ${
+          className={`flex-1 md:w-[200px] h-[44px] md:h-[48px] rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center justify-center ${
             activeTab === 'data'
               ? 'bg-white text-[#1A3BAF] font-bold shadow-sm'
               : 'text-[#1E1E1E] hover:text-[#1A3BAF]'
@@ -141,7 +141,7 @@ export const HomePage: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('simpul')}
-          className={`w-[171px] md:w-[200px] h-[44px] md:h-[48px] rounded-lg text-sm font-medium transition-all flex items-center justify-center ${
+          className={`flex-1 md:w-[200px] h-[44px] md:h-[48px] rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center justify-center ${
             activeTab === 'simpul'
               ? 'bg-white text-[#1A3BAF] font-bold shadow-sm'
               : 'text-[#1E1E1E] hover:text-[#1A3BAF]'
@@ -198,8 +198,8 @@ export const HomePage: React.FC = () => {
                 </div>
               </form>
 
-              {/* Popular tags row (Desktop only) */}
-              <div className="hidden md:flex items-center gap-2 mt-3 text-xs text-slate-300">
+              {/* Popular tags row (Desktop & Tablet) */}
+              <div className="hidden md:flex flex-wrap items-center gap-2 mt-3 text-xs text-slate-300">
                 <span className="text-slate-400 font-medium">Pencarian Populer:</span>
                 {['Batas Wilayah', 'Tutupan Lahan', 'Fasilitas Kesehatan', 'Rawan Gempa', 'Jalan Nasional'].map((tag) => (
                   <button
@@ -386,6 +386,48 @@ export const HomePage: React.FC = () => {
                 <ChevronRight className="w-4 h-4" />
               </div>
             </button>
+          </div>
+
+          {/* 5. Thematic Categories Strip (Desktop Only - Inspired by Reference Portal) */}
+          <div className="hidden lg:block w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl mt-8 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h2 className="text-base font-bold text-[#0C1D36]">Eksplorasi Tema Geospasial</h2>
+                <p className="text-xs text-[#717171]">Akses cepat dataset berdasarkan kategori tematik nasional</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/katalog')}
+                className="text-xs font-semibold text-[#1A3BAF] hover:underline flex items-center gap-1"
+              >
+                <span>Semua Kategori</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="grid grid-cols-3 xl:grid-cols-6 gap-3">
+              {[
+                { label: 'Batas Wilayah', query: 'Batas Wilayah' },
+                { label: 'Tutupan Lahan', query: 'Tutupan Lahan' },
+                { label: 'Infrastruktur', query: 'Jalan' },
+                { label: 'Kebencanaan', query: 'Banjir' },
+                { label: 'Kelautan & Pesisir', query: 'Laut' },
+                { label: 'Ketahanan Pangan', query: 'Pangan' },
+              ].map((theme) => (
+                <button
+                  key={theme.label}
+                  type="button"
+                  onClick={() => navigate(`/katalog?q=${encodeURIComponent(theme.query)}`)}
+                  className="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/80 border border-slate-200/80 hover:border-[#1A3BAF]/40 text-left transition-all group"
+                >
+                  <span className="block text-xs font-bold text-[#1E1E1E] group-hover:text-[#1A3BAF] truncate">
+                    {theme.label}
+                  </span>
+                  <span className="block text-[10px] text-[#717171] mt-0.5">
+                    Lihat dataset &rarr;
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </>
       ) : (
