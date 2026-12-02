@@ -1,7 +1,8 @@
 # PHASE 19 — DESKTOP UI/UX REFINEMENT & VISUAL CONSISTENCY REPORT
 
 **Project:** Ina-Geoportal Web App Redesign v2.0  
-**Branch:** `revisi_dekstop` (belum di-commit/push/merge; menunggu persetujuan)  
+**Branch:** `revisi_dekstop` (`56fa06b`) → merged into `main` (`905839c`)  
+**Production URL:** `https://ina-geoportal.vercel.app/`  
 **Scope:** Penyempurnaan visual & layout **khusus desktop (`>= 1024px` / `lg:`)**  
 **Date:** December 2, 2026  
 
@@ -87,7 +88,31 @@ Perbandingan screenshot sebelum vs sesudah pada viewport `< 1024px` menunjukkan 
 
 ---
 
-## 6. Kendala & Catatan
+## 6. Version Control, Deployment & Production Smoke Testing
+
+### 6.1 Git Commit, Push & Merge
+- **Commit on `revisi_dekstop`:** `56fa06b` (`feat: refine desktop layout and visual consistency (phase 19)`, 19 files changed).
+- **Push `revisi_dekstop`:** Berhasil di-push ke `origin/revisi_dekstop` (`b970448..56fa06b`).
+- **Integrasi ke `main`:** `git fetch origin` memastikan `origin/main` tidak memiliki perubahan yang tertimpa, lalu `revisi_dekstop` di-merge via `--no-ff` ke `main` (`905839c`) dan di-push ke `origin/main` (`b6744f0..905839c`) tanpa force push.
+
+### 6.2 Status Deployment Vercel
+- **Production URL:** `https://ina-geoportal.vercel.app/`
+- **Bundle Terverifikasi:** `assets/index-KohTZW1K.js` dan `assets/index-BKRLCzH9.css` (cocok 100% dengan hasil build lokal Phase 19).
+
+### 6.3 Production Smoke Testing (`https://ina-geoportal.vercel.app/`)
+- **API Endpoints:**
+  - `GET /api/health` -> `200 OK` (562 bytes)
+  - `GET /api/v1/stats/overview` -> `200 OK` (639 bytes)
+  - `GET /api/v1/datasets?page=1&limit=3` -> `200 OK` (9,988 bytes)
+  - `GET /api/v1/nodes?limit=3` -> `200 OK` (1,585 bytes)
+  - `GET /api/v1/documents` -> `200 OK` (3,740 bytes)
+  - `POST /api/v1/auth/login` -> endpoint merespons (`401` untuk kredensial uji non-aktif, membuktikan route autentikasi aktif dan database terhubung).
+- **Production Screenshots:**
+  - `docs/phase19-screenshots/prod-1366-home.png`: Sidebar `#00162A`, aktif `#1777FF`, header `#FFFFFF`, background `#ECECEC`.
+  - `docs/phase19-screenshots/prod-1024-home.png`: Breadcrumb `Ina-Geoportal > Beranda` utuh tanpa terpotong.
+  - `docs/phase19-screenshots/prod-768-home.png` (`102,195` bytes) & `docs/phase19-screenshots/prod-360-home.png` (`46,235` bytes): Identik dengan sebelum Phase 19.
+
+### 6.4 Kendala & Catatan
 
 - Script CDP WebSocket otomatis pada Edge headless (`phase19-desktop-audit.mjs`) mengalami hang pada handshake di lingkungan Windows lokal sehingga verifikasi visual dilakukan menggunakan `msedge.exe --headless=new --screenshot` secara langsung pada seluruh viewport target (`1024`–`1920`, `360`–`820`) dan halaman utama.
-- Sesuai instruksi Phase 19, **belum dilakukan `git commit`, `git push`, `merge`, maupun deployment** dan menunggu persetujuan Anda.
+- Akses langsung (hard-reload) ke sub-rute SPA seperti `/katalog` pada Vercel tetap mengikuti konfigurasi `vercel.json` yang ada (tidak diubah sesuai batasan); navigasi client-side dari `/` berjalan normal.
