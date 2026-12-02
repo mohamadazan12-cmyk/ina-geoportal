@@ -6,11 +6,11 @@ import bigLogo from '../../assets/figma/logo_geospasial.png';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full bg-[#0C1D36] text-slate-300 text-xs border-t border-[#1A3BAF]/30 select-none">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
+    <footer className="w-full bg-[#0C1D36] lg:bg-[#00162A] text-slate-300 text-xs border-t border-[#1A3BAF]/30 lg:border-[#0E2742] select-none">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 lg:gap-6 xl:gap-8 mb-10 lg:mb-8">
           {/* Col 1 & 2: Brand & Institution Info */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-3 xl:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full border-2 border-[#BFB709] bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
                 <img
