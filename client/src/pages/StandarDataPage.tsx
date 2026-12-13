@@ -13,19 +13,12 @@ import {
   CheckCircle2,
   AlertCircle,
   Lock,
+  FileText,
 } from 'lucide-react';
 import { Modal } from '../components/common/Modal';
 import { apiClient } from '../services/apiClient';
 import { useAuthStore } from '../store/useAuthStore';
 
-import preview1 from '../assets/figma/card_preview_1.png';
-import preview2 from '../assets/figma/card_preview_2.png';
-import preview3 from '../assets/figma/card_preview_3.png';
-import preview4 from '../assets/figma/card_preview_4.png';
-import preview5 from '../assets/figma/card_preview_5.png';
-import preview6 from '../assets/figma/card_preview_6.png';
-
-const PREVIEW_IMAGES = [preview1, preview2, preview3, preview4, preview5, preview6];
 
 export interface StandarDoc {
   id: string;
@@ -302,22 +295,20 @@ export const StandarDataPage: React.FC = () => {
         </div>
       ) : viewMode === 'grid' ? (
         /* GRID VIEW (exact Figma 160:1987, responsive for desktop) */
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredDocs.map((doc: StandarDoc, idx: number) => {
-            const previewImg = PREVIEW_IMAGES[idx % PREVIEW_IMAGES.length];
-            return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 md:gap-6">
+          {filteredDocs.map((doc: StandarDoc) => (
               <div
                 key={doc.id}
                 className="w-full bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 flex flex-col justify-between gap-3 transition-all hover:shadow-md hover:border-[#1A3BAF]/30"
               >
                 <div>
                   {/* Preview Thumbnail */}
-                  <div className="relative w-full h-[140px] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 mb-3">
-                    <img
-                      src={previewImg}
-                      alt={doc.title}
-                      className="w-full h-full object-cover"
-                    />
+                  <div className="relative w-full h-[140px] rounded-xl overflow-hidden bg-gradient-to-br from-blue-50 via-slate-50 to-cyan-100 border border-slate-200 mb-3">
+                    <div className="absolute inset-0 opacity-40" style={{ backgroundImage: 'linear-gradient(#bcd6e6 1px, transparent 1px), linear-gradient(90deg, #bcd6e6 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[#1A3BAF]">
+                      <FileText className="w-10 h-10" strokeWidth={1.5} />
+                      <span className="max-w-[80%] truncate text-xs font-semibold">Dokumen standar data</span>
+                    </div>
                     {/* Badge overlays */}
                     <div className="absolute top-2 left-2 flex items-center gap-1.5 flex-wrap">
                       <span className="bg-white/95 backdrop-blur-sm text-[#1A3BAF] font-bold text-[10px] px-2 py-0.5 rounded-full border border-blue-200">
@@ -363,30 +354,23 @@ export const StandarDataPage: React.FC = () => {
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </button>
               </div>
-            );
-          })}
+          ))}
         </div>
       ) : (
         /* LIST VIEW (exact Figma 166:2690) */
         <div className="space-y-3">
-          {filteredDocs.map((doc: StandarDoc, idx: number) => {
-            const previewImg = PREVIEW_IMAGES[idx % PREVIEW_IMAGES.length];
-            return (
+          {filteredDocs.map((doc: StandarDoc) => (
               <div
                 key={doc.id}
                 onClick={() => setSelectedDoc(doc)}
                 className="w-full bg-white rounded-xl p-3.5 md:p-4 shadow-xs border border-slate-200/80 flex items-center gap-4 hover:shadow-md hover:border-[#1A3BAF]/30 transition-all cursor-pointer active:scale-98"
               >
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden shrink-0 border border-slate-200">
-                  <img
-                    src={previewImg}
-                    alt={doc.title}
-                    className="w-full h-full object-cover"
-                  />
+                <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl shrink-0 border border-blue-100 bg-gradient-to-br from-blue-50 to-cyan-100 flex items-center justify-center text-[#1A3BAF]">
+                  <FileText className="w-6 h-6 md:w-8 md:h-8" strokeWidth={1.5} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-mono font-bold text-[#1A3BAF]">
+                  <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span className="text-xs font-mono font-bold text-[#1A3BAF] truncate max-w-full">
                       {doc.code}
                     </span>
                     <span
@@ -413,8 +397,7 @@ export const StandarDataPage: React.FC = () => {
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </div>
               </div>
-            );
-          })}
+          ))}
         </div>
       )}
 

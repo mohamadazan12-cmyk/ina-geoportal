@@ -8,24 +8,7 @@ import { DownloadModal } from '../components/catalog/DownloadModal';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { Badge } from '../components/common/Badge';
 import { useAuthStore } from '../store/useAuthStore';
-
-import downloadCard1 from '../assets/figma/download_card_preview_1.png';
-import preview1 from '../assets/figma/card_preview_1.png';
-import preview2 from '../assets/figma/card_preview_2.png';
-import preview3 from '../assets/figma/card_preview_3.png';
-import preview4 from '../assets/figma/card_preview_4.png';
-import preview5 from '../assets/figma/card_preview_5.png';
-import preview6 from '../assets/figma/card_preview_6.png';
-
-const PREVIEW_IMAGES = [
-  downloadCard1,
-  preview1,
-  preview2,
-  preview3,
-  preview4,
-  preview5,
-  preview6,
-];
+import { DatasetPreview } from '../components/catalog/DatasetPreview';
 
 // Presets from Figma Frame 86:1342
 const FIGMA_DOWNLOAD_PRESETS = [
@@ -144,22 +127,17 @@ export const DownloadCenterPage: React.FC = () => {
           <p className="text-xs text-[#717171] mt-1">Coba sesuaikan kata kunci pencarian Anda.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item, idx) => {
-            const previewImg = PREVIEW_IMAGES[idx % PREVIEW_IMAGES.length];
-            return (
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
+          {filteredItems.map((item, idx) => (
               <div
                 key={item.id}
-                className="w-full bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 flex flex-col justify-between gap-3.5 transition-all hover:shadow-md hover:border-[#1A3BAF]/30"
+                className="w-full bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 flex flex-col justify-between gap-3.5 transition-all hover:shadow-md hover:border-[#1A3BAF]/30 animate-cardIn"
+                style={{ animationDelay: `${Math.min(idx, 6) * 45}ms` }}
               >
                 <div className="space-y-3">
                   {/* Map Preview Image */}
                   <div className="relative w-full h-[160px] rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
-                    <img
-                      src={previewImg}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                    />
+                    <DatasetPreview dataset={item} />
                     <div className="absolute top-2 left-2 flex items-center gap-1.5">
                       <Badge variant={item.accessType === 'restricted' ? 'restricted' : 'public'}>
                         {item.accessType.toUpperCase()}
@@ -199,8 +177,7 @@ export const DownloadCenterPage: React.FC = () => {
                   <span>{item.accessType === 'restricted' && !isAuthenticated ? 'Masuk untuk Mengunduh' : 'Unduh Berkas'}</span>
                 </button>
               </div>
-            );
-          })}
+          ))}
         </div>
       )}
 

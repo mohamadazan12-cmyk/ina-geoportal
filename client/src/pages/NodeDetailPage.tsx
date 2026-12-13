@@ -165,7 +165,7 @@ export const NodeDetailPage: React.FC = () => {
             Belum ada dataset yang terdaftar pada simpul jaringan ini di lingkungan sistem.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
             {node.datasets.map((dataset: Dataset, idx: number) => (
               <DatasetCard key={dataset.id} dataset={dataset} index={idx} />
             ))}

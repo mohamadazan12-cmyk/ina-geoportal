@@ -179,8 +179,8 @@ export const CatalogPage: React.FC = () => {
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8 select-none flex flex-col">
       {/* Title Header (exact Figma 75:710 "Katalog Peta") */}
-      <div className="flex items-center justify-between mb-4 md:mb-6">
-        <div>
+      <div className="flex items-start justify-between gap-3 mb-4 md:mb-6">
+        <div className="min-w-0">
           <h1 className="text-2xl md:text-3xl font-bold text-[#1E1E1E] tracking-tight">
             Katalog Peta
           </h1>
@@ -248,9 +248,9 @@ export const CatalogPage: React.FC = () => {
       )}
 
       {/* Main Layout: Desktop Sidebar + Content Grid */}
-      <div className="flex items-start gap-8">
+      <div className="flex min-w-0 items-start gap-5 xl:gap-8">
         {/* Desktop Sidebar Filter (>= md) */}
-        <aside className="hidden md:block w-72 shrink-0 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs sticky top-24">
+        <aside className="hidden md:block w-56 xl:w-64 shrink-0 bg-white rounded-2xl p-4 xl:p-5 border border-slate-200/80 shadow-xs sticky top-24">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="w-4 h-4 text-[#1A3BAF]" />
@@ -360,7 +360,7 @@ export const CatalogPage: React.FC = () => {
           ) : (
             <div className="space-y-6">
               {/* Responsive Cards: 1 col on mobile, 2 cols on tablet, 2 or 3 cols on desktop */}
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
+              <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-4 md:gap-6">
                 {datasets.map((dataset, idx) => (
                   <DatasetCard
                     key={dataset.id}

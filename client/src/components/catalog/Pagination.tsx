@@ -10,14 +10,18 @@ interface PaginationProps {
 export const Pagination: React.FC<PaginationProps> = ({ meta, onPageChange }) => {
   if (meta.totalPages <= 1) return null;
 
+  const visiblePages = Array.from(new Set([1, meta.page - 1, meta.page, meta.page + 1, meta.totalPages]))
+    .filter((page) => page >= 1 && page <= meta.totalPages)
+    .sort((a, b) => a - b);
+
   return (
-    <div className="flex items-center justify-between py-4 border-t border-slate-200 text-xs text-slate-600">
-      <div>
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-4 border-t border-slate-200 text-xs text-slate-600">
+      <div className="text-center sm:text-left">
         Menampilkan halaman <strong className="text-slate-900">{meta.page}</strong> dari{' '}
         <strong className="text-slate-900">{meta.totalPages}</strong> (Total {meta.total} dataset)
       </div>
 
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center justify-center gap-1 sm:gap-1.5">
         <button
           onClick={() => onPageChange(meta.page - 1)}
           disabled={meta.page <= 1}
@@ -27,18 +31,22 @@ export const Pagination: React.FC<PaginationProps> = ({ meta, onPageChange }) =>
           <ChevronLeft className="w-4 h-4" />
         </button>
 
-        {Array.from({ length: meta.totalPages }, (_, i) => i + 1).map((p) => (
-          <button
-            key={p}
-            onClick={() => onPageChange(p)}
-            className={`w-7 h-7 rounded-lg text-xs font-bold transition-colors ${
-              meta.page === p
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'text-slate-700 hover:bg-slate-100'
-            }`}
-          >
-            {p}
-          </button>
+        {visiblePages.map((p, index) => (
+          <React.Fragment key={p}>
+            {index > 0 && p - visiblePages[index - 1] > 1 && <span className="px-0.5" aria-hidden="true">…</span>}
+            <button
+              onClick={() => onPageChange(p)}
+              aria-label={`Halaman ${p}`}
+              aria-current={meta.page === p ? 'page' : undefined}
+              className={`min-w-7 h-7 px-1 rounded-lg text-xs font-bold transition-colors ${
+                meta.page === p
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              {p}
+            </button>
+          </React.Fragment>
         ))}
 
         <button

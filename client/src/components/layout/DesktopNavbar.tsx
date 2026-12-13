@@ -124,7 +124,7 @@ export const DesktopNavbar: React.FC = () => {
           />
 
           {/* Brand Text */}
-          <div className="flex flex-col justify-center leading-none pl-1">
+          <div className="hidden min-[900px]:flex flex-col justify-center leading-none pl-1">
             <div className="flex items-center gap-1.5">
               <span className="text-[#1A3BAF] font-extrabold text-[19px] tracking-tight">
                 GEOSPASIAL

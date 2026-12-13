@@ -6,15 +6,7 @@ import { Badge } from '../common/Badge';
 import { DownloadModal } from './DownloadModal';
 import { useAuthStore } from '../../store/useAuthStore';
 import { userService } from '../../services/userService';
-
-import preview1 from '../../assets/figma/card_preview_1.png';
-import preview2 from '../../assets/figma/card_preview_2.png';
-import preview3 from '../../assets/figma/card_preview_3.png';
-import preview4 from '../../assets/figma/card_preview_4.png';
-import preview5 from '../../assets/figma/card_preview_5.png';
-import preview6 from '../../assets/figma/card_preview_6.png';
-
-const PREVIEW_MAPS = [preview1, preview2, preview3, preview4, preview5, preview6];
+import { DatasetPreview } from './DatasetPreview';
 
 interface DatasetCardProps {
   dataset: Dataset;
@@ -56,18 +48,12 @@ export const DatasetCard: React.FC<DatasetCardProps> = ({
     navigate(`/webmap?layerId=${encodeURIComponent(dataset.id)}`);
   };
 
-  const previewImg = PREVIEW_MAPS[index % PREVIEW_MAPS.length];
-
   return (
     <>
-      <div className="w-full bg-white rounded-lg p-3.5 shadow-sm border border-slate-100 flex flex-col gap-3 transition-all hover:shadow-md select-none">
+      <div className="w-full bg-white rounded-lg p-3.5 shadow-sm border border-slate-100 flex flex-col gap-3 transition-all hover:shadow-md select-none animate-cardIn" style={{ animationDelay: `${Math.min(index, 6) * 45}ms` }}>
         {/* Map Preview Thumbnail (exact Figma card design) */}
         <div className="relative w-full h-[160px] rounded-lg overflow-hidden bg-slate-100 border border-slate-200">
-          <img
-            src={previewImg}
-            alt={dataset.title}
-            className="w-full h-full object-cover"
-          />
+          <DatasetPreview dataset={dataset} />
 
           {/* Badges overlay */}
           <div className="absolute top-2 left-2 flex items-center gap-1.5 flex-wrap">

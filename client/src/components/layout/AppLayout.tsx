@@ -43,9 +43,9 @@ export const AppLayout: React.FC = () => {
   }, [sidebarCollapsed]);
 
   return (
-    <div className="min-h-screen bg-[#F1F7FA] lg:bg-[#ECECEC] flex flex-col lg:flex-row antialiased overflow-x-hidden lg:overflow-x-visible">
+    <div className="min-h-screen min-h-[100dvh] bg-[#F1F7FA] lg:bg-[#ECECEC] flex flex-col lg:flex-row antialiased overflow-x-hidden">
       {/* Mobile Top Navigation (only < md / < 768px) */}
-      <div className="md:hidden w-full max-w-[430px] mx-auto bg-white border-x border-slate-200 shadow-xs">
+      <div className="md:hidden w-full max-w-[430px] min-[431px]:max-w-[640px] mx-auto bg-white border-x border-slate-200 shadow-xs">
         <FigmaHeader />
       </div>
 
@@ -67,10 +67,10 @@ export const AppLayout: React.FC = () => {
 
         {/* Main Content Area */}
         <main
-          className={`flex-1 flex flex-col relative ${
+          className={`min-w-0 flex flex-col relative ${
             isWebmap
-              ? 'h-[calc(100vh-144px)] md:h-[calc(100vh-72px)] lg:h-[calc(100vh-64px)] overflow-hidden w-full'
-              : 'w-full max-w-[430px] md:max-w-none mx-auto border-x md:border-x-0 border-slate-200'
+              ? 'flex-none h-[calc(100dvh-144px-env(safe-area-inset-bottom))] md:h-[calc(100dvh-72px)] lg:h-[calc(100dvh-64px)] overflow-hidden w-full max-w-[430px] min-[431px]:max-w-[640px] md:max-w-none mx-auto'
+              : 'flex-1 w-full max-w-[430px] min-[431px]:max-w-[640px] md:max-w-none mx-auto border-x md:border-x-0 border-slate-200 pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0'
           }`}
         >
           <ErrorBoundary>
@@ -79,7 +79,7 @@ export const AppLayout: React.FC = () => {
         </main>
 
         {/* Mobile Bottom Navigation (only < md / < 768px) */}
-        <div className="md:hidden w-full max-w-[430px] mx-auto sticky bottom-0 z-30 border-x border-slate-200 shadow-md">
+        <div className="md:hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] min-[431px]:max-w-[640px] z-30 border-x border-slate-200 shadow-md">
           <FigmaBottomNav />
         </div>
 
