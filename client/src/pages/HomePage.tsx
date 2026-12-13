@@ -125,7 +125,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className="w-full flex flex-col items-center px-4 pt-4 pb-8 md:px-8 md:pt-8 md:pb-16 lg:px-8 lg:pt-6 lg:pb-10 xl:px-10 select-none">
       {/* 1. Top Tab Switcher (Frame 1 in Figma 65:526 & 231:1168: width 362px, height 55px, rounded-lg, bg #D9D9D9) */}
-      <div className="w-full max-w-[362px] md:max-w-[420px] h-[55px] md:h-[58px] bg-[#D9D9D9] rounded-lg p-[5px] flex items-center justify-between gap-1 shadow-inner">
+      <div className="w-full max-w-[362px] min-[431px]:max-w-[640px] md:max-w-[420px] h-[55px] md:h-[58px] bg-[#D9D9D9] rounded-lg p-[5px] flex items-center justify-between gap-1 shadow-inner">
         <button
           type="button"
           onClick={() => setActiveTab('data')}
@@ -155,7 +155,7 @@ export const HomePage: React.FC = () => {
         /* ================= TAB 1: PENCARIAN DATA (Figma 65:525) ================= */
         <>
           {/* 2. Hero Card (Rectangle 9 in Figma: width 362px, min-height 299px, bg #0C1D36, rounded-lg) */}
-          <div className="w-full max-w-[362px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl bg-[#0C1D36] lg:bg-[#00162A] rounded-xl md:rounded-2xl p-5 md:p-10 lg:p-9 xl:p-11 mt-4 md:mt-8 lg:mt-6 text-white flex flex-col justify-between shadow-md md:shadow-xl transition-all">
+          <div className="w-full max-w-[362px] min-[431px]:max-w-[640px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl bg-[#0C1D36] lg:bg-[#00162A] rounded-xl md:rounded-2xl p-5 md:p-10 lg:p-9 xl:p-11 mt-4 md:mt-8 lg:mt-6 text-white flex flex-col justify-between shadow-md md:shadow-xl transition-all">
             <div className="flex flex-col max-w-3xl">
               {/* Badge: Portal Berbagi Data Geospasial */}
               <div className="inline-flex items-center gap-2 bg-white text-[#1E1E1E] px-3.5 py-1.5 rounded-full w-max text-xs font-normal shadow-sm mb-3 md:mb-4">
@@ -247,7 +247,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* 3. Statistics Cards (Frame 52 & Frame 53 in Figma: 2 cards mobile, 4 cards desktop) */}
-          <div className="w-full max-w-[362px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 lg:gap-5 xl:gap-6 mt-4 md:mt-8 lg:mt-6">
+          <div className="w-full max-w-[362px] min-[431px]:max-w-[640px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 lg:gap-5 xl:gap-6 mt-4 md:mt-8 lg:mt-6">
             {/* Card 1: Simpul Jaringan Terhubung */}
             <button
               type="button"
@@ -432,7 +432,7 @@ export const HomePage: React.FC = () => {
         </>
       ) : (
         /* ================= TAB 2: INFO SIMPUL JARINGAN (Figma 231:1145) ================= */
-        <div className="w-full max-w-[362px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl space-y-4 md:space-y-6 mt-4 md:mt-8 animate-fadeIn">
+        <div className="w-full max-w-[362px] min-[431px]:max-w-[640px] md:max-w-5xl lg:max-w-6xl xl:max-w-7xl space-y-4 md:space-y-6 mt-4 md:mt-8 animate-fadeIn">
           {/* Hero Card for Simpul Jaringan (Figma 231:1172) */}
           <div className="w-full bg-[#0B1933] rounded-2xl p-5 md:p-10 text-white flex flex-col justify-between shadow-md md:shadow-xl">
             <div className="max-w-3xl">

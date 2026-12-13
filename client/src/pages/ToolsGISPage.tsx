@@ -173,7 +173,7 @@ export const ToolsGISPage: React.FC = () => {
         <h2 className="text-sm md:text-base font-bold text-[#1E1E1E] uppercase tracking-wider mb-4">
           Aplikasi Pendukung Resmi JIGN
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
           {TOOLS_DATA.map((tool) => (
             <div
               key={tool.id}

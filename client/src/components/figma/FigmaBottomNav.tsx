@@ -195,7 +195,7 @@ export const FigmaBottomNav: React.FC = () => {
   ];
 
   return (
-    <nav className="w-full h-[76px] bg-white/95 backdrop-blur-md border-t border-[#1A3BAF]/50 px-2 flex items-center justify-around z-30 shrink-0 select-none shadow-[0_-2px_8px_rgba(0,0,0,0.03)]">
+    <nav aria-label="Navigasi utama" className="w-full min-h-[76px] bg-white/95 backdrop-blur-md border-t border-[#1A3BAF]/50 px-2 pb-[env(safe-area-inset-bottom)] flex items-center justify-around z-30 shrink-0 select-none shadow-[0_-2px_8px_rgba(0,0,0,0.03)]">
       {items.map((item) => (
         <NavLink
           key={item.to}
