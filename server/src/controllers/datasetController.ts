@@ -264,6 +264,11 @@ export async function requestDownload(req: AuthenticatedRequest, res: Response):
       return;
     }
 
+    if (typeof format !== 'string' || format.toLowerCase() !== 'geojson') {
+      sendError(res, 'FORMAT_NOT_AVAILABLE', 'Berkas yang tersedia saat ini hanya GeoJSON (.json).', 422);
+      return;
+    }
+
     // Condition B: Restricted Dataset
     if (dataset.accessType === 'restricted') {
       if (!purpose || purpose.trim().length < 5) {
@@ -276,6 +281,9 @@ export async function requestDownload(req: AuthenticatedRequest, res: Response):
         return;
       }
     }
+
+    // Verify the physical file before recording a successful request.
+    const fileInfo = await realGeospatialService.getDownloadFilePath(id, true);
 
     // Record download history for authenticated user
     const status = dataset.accessType === 'restricted' ? 'APPROVED' : 'REDIRECTED';
@@ -302,7 +310,6 @@ export async function requestDownload(req: AuthenticatedRequest, res: Response):
     const downloadUrl = `/api/v1/datasets/${dataset.id}/download-file?format=${encodeURIComponent(format.toLowerCase())}${clientToken ? `&token=${encodeURIComponent(clientToken)}` : ''}`;
 
     // Resolve canonical R2 download URL
-    const fileInfo = await realGeospatialService.getDownloadFilePath(id, true);
     const r2PublicBase = config.r2PublicUrl || 'https://pub-9dc737b540c54b5597b47a06cbbda81e.r2.dev';
     const canonicalKey = toCanonicalKey(fileInfo.key);
     const r2PublicUrl = `${r2PublicBase}/${canonicalKey}`;
@@ -335,6 +342,11 @@ export async function downloadFile(req: AuthenticatedRequest, res: Response): Pr
     const { id } = req.params;
     const format = (req.query.format as string || 'geojson').toLowerCase();
     const preferReal = req.query.real !== 'false';
+
+    if (format !== 'geojson') {
+      sendError(res, 'FORMAT_NOT_AVAILABLE', 'Berkas yang tersedia saat ini hanya GeoJSON (.json).', 422);
+      return;
+    }
 
     // Phase 12 Security: Verify authentication via header or query token
     let user = req.user;

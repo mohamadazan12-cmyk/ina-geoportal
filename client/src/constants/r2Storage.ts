@@ -96,6 +96,12 @@ export function getR2ProxyUrl(canonicalKey: string): string {
   return `/api/v1/storage/r2/${clean}`;
 }
 
+/** Browser-friendly GeoJSON download. Large master archives use their web version. */
+export function getBrowserDownloadUrl(datasetId: string, remoteKey?: string | null): string | null {
+  const key = DATASET_STORAGE_MAP[datasetId]?.webKey || remoteKey;
+  return key ? `${getR2ProxyUrl(key)}?download=1` : null;
+}
+
 /** Get direct download URL for a dataset */
 export function getDatasetPublicDownloadUrl(datasetId: string): string {
   const mapping = DATASET_STORAGE_MAP[datasetId];

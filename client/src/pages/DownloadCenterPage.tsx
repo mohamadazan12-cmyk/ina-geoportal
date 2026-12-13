@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Search, Database, FolderDown, X, Download } from 'lucide-react';
+import { Search, Database, FolderDown, X, Download, AlertCircle } from 'lucide-react';
 import { datasetService } from '../services/datasetService';
 import { Dataset } from '../types/dataset';
 import { DownloadModal } from '../components/catalog/DownloadModal';
@@ -10,20 +10,6 @@ import { Badge } from '../components/common/Badge';
 import { useAuthStore } from '../store/useAuthStore';
 import { DatasetPreview } from '../components/catalog/DatasetPreview';
 
-// Presets from Figma Frame 86:1342
-const FIGMA_DOWNLOAD_PRESETS = [
-  { id: 'ds-rbi-sumatra', title: 'RBI per Wilayah Sumatra', defaultFormat: 'SHP', accessType: 'public', year: 2024 },
-  { id: 'ds-banjir-sumatra-2025', title: 'Data Analisis Banjir Sumatra Tahun 2025', defaultFormat: 'GeoJSON', accessType: 'public', year: 2025 },
-  { id: 'ds-ksp', title: 'Data KSP (Kebijakan Satu Peta)', defaultFormat: 'SHP', accessType: 'restricted', year: 2024 },
-  { id: 'ds-batnas', title: 'Data Batnas (Batimetri Nasional)', defaultFormat: 'GeoTIFF', accessType: 'public', year: 2023 },
-  { id: 'ds-demnas', title: 'Data Demnas (Digital Elevation Model Nasional)', defaultFormat: 'GeoTIFF', accessType: 'public', year: 2023 },
-  { id: 'ds-rbi-wilayah', title: 'Data RBI per Wilayah', defaultFormat: 'SHP', accessType: 'public', year: 2024 },
-  { id: 'ds-batas-wilayah', title: 'Data Batas Wilayah Administrasi', defaultFormat: 'SHP', accessType: 'public', year: 2024 },
-  { id: 'ds-rbi-cetak-25k', title: 'Data RBI Cetak Skala 1:25.000', defaultFormat: 'PDF', accessType: 'public', year: 2023 },
-  { id: 'ds-rbi-cetak-50k', title: 'Data RBI Cetak Skala 1:50.000', defaultFormat: 'PDF', accessType: 'public', year: 2023 },
-  { id: 'ds-rbi-cetak-250k', title: 'Data RBI Cetak Skala 1:250.000', defaultFormat: 'PDF', accessType: 'public', year: 2023 },
-];
-
 export const DownloadCenterPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
@@ -31,32 +17,12 @@ export const DownloadCenterPage: React.FC = () => {
   const { isAuthenticated } = useAuthStore();
 
   // Fetch real datasets from server
-  const { data: datasetResult, isLoading } = useQuery({
+  const { data: datasetResult, isLoading, isError, refetch } = useQuery({
     queryKey: ['downloadDatasets'],
     queryFn: () => datasetService.getDatasets({ limit: 20 }),
   });
 
-  const liveDatasets = datasetResult?.data || [];
-
-  // Combine live datasets with Figma presets so that any item clicked has a valid Dataset object
-  const mergedItems = liveDatasets.length > 0 ? liveDatasets : FIGMA_DOWNLOAD_PRESETS.map((p, idx) => ({
-    id: p.id,
-    title: p.title,
-    abstract: `Data geospasial resmi ${p.title} dari Badan Informasi Geospasial untuk keperluan analisis, perencanaan, dan pemetaan.`,
-    purpose: 'Analisis dan pemetaan spasial',
-    theme: 'Tematik & Dasar',
-    category: 'Kebijakan Satu Peta',
-    scale: '1:25.000',
-    year: p.year,
-    accessType: p.accessType as 'public' | 'restricted',
-    formatList: 'SHP, GeoJSON, KML',
-    downloadCount: 1420 + idx * 85,
-    viewCount: 3800 + idx * 120,
-    isDemo: false,
-    keywords: 'geospasial, unduh, big',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  } as unknown as Dataset));
+  const mergedItems = datasetResult?.data || [];
 
   // Auto-open download modal if returned from login
   useEffect(() => {
@@ -83,7 +49,7 @@ export const DownloadCenterPage: React.FC = () => {
             Unduh Data Geospasial
           </h1>
           <p className="text-xs md:text-sm text-[#717171] mt-0.5">
-            Pusat pengunduhan berkas fisik resmi SHP, GeoJSON, TIFF, dan KML/KMZ
+            Pusat pengunduhan berkas GeoJSON dari katalog data geospasial
           </p>
         </div>
 
@@ -119,6 +85,13 @@ export const DownloadCenterPage: React.FC = () => {
       {isLoading ? (
         <div className="py-24">
           <LoadingSpinner label="Memuat daftar data unduhan..." />
+        </div>
+      ) : isError ? (
+        <div className="bg-white rounded-2xl p-8 text-center border border-rose-200 my-4 shadow-xs">
+          <AlertCircle className="w-9 h-9 text-rose-500 mx-auto mb-2" />
+          <p className="font-bold text-base text-[#1E1E1E]">Daftar Data Gagal Dimuat</p>
+          <p className="text-xs text-[#717171] mt-1">Katalog sedang tidak tersedia. Coba muat ulang daftar data.</p>
+          <button type="button" onClick={() => refetch()} className="mt-4 px-4 py-2 rounded-lg bg-[#1A3BAF] text-white text-xs font-semibold">Coba Lagi</button>
         </div>
       ) : filteredItems.length === 0 ? (
         <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 my-4 shadow-xs">
@@ -158,7 +131,7 @@ export const DownloadCenterPage: React.FC = () => {
                         {item.title}
                       </h3>
                       <p className="text-xs text-[#717171] mt-1">
-                        Format: <span className="font-semibold text-slate-700">{item.formatList || 'SHP, GeoJSON, KML'}</span>
+                        Berkas: <span className="font-semibold text-slate-700">GeoJSON (.json)</span>
                       </p>
                       <p className="text-[11px] text-slate-400 mt-0.5">
                         Diunduh {item.downloadCount || 120}x • BIG Indonesia

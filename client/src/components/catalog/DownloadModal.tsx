@@ -6,6 +6,7 @@ import { Badge } from '../common/Badge';
 import { Dataset } from '../../types/dataset';
 import { useAuthStore } from '../../store/useAuthStore';
 import { datasetService } from '../../services/datasetService';
+import { DATASET_STORAGE_MAP, getBrowserDownloadUrl } from '../../constants/r2Storage';
 
 interface DownloadModalProps {
   dataset: Dataset | null;
@@ -14,7 +15,7 @@ interface DownloadModalProps {
 }
 
 export const DownloadModal: React.FC<DownloadModalProps> = ({ dataset, isOpen, onClose }) => {
-  const [selectedFormat, setSelectedFormat] = useState('geojson');
+  const selectedFormat = 'geojson';
   const [purpose, setPurpose] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [downloadResult, setDownloadResult] = useState<any>(null);
@@ -28,8 +29,9 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ dataset, isOpen, o
   if (!dataset) return null;
 
   const isRestricted = dataset.accessType === 'restricted';
-  const availableFormats = dataset.formatList.split(',').map((f) => f.trim().toLowerCase());
-  const r2PublicUrl = dataset.publicDownloadUrl || dataset.r2PublicUrl || `https://pub-9dc737b540c54b5597b47a06cbbda81e.r2.dev/geojson/web/${dataset.id}.json`;
+  const publicBrowserUrl = !isRestricted ? getBrowserDownloadUrl(dataset.id, dataset.remoteKey) : null;
+  const storageMapping = DATASET_STORAGE_MAP[dataset.id];
+  const isWebSubset = storageMapping && storageMapping.defaultFeatures < storageMapping.totalFeatures;
 
   const handleCopyEndpoint = (text: string) => {
     navigator.clipboard.writeText(text);
@@ -58,20 +60,10 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ dataset, isOpen, o
         format: selectedFormat,
         purpose: purpose.trim() || 'Unduh Berkas Geospasial',
       });
-      setDownloadResult(res);
-
-      // Trigger automatic browser download
-      const targetUrl = res.publicUrl || res.r2PublicUrl || res.downloadUrl;
-      if (targetUrl) {
-        const link = document.createElement('a');
-        link.href = targetUrl;
-        link.download = `${dataset.id}.${selectedFormat}`;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+      if (!res.downloadUrl) {
+        throw new Error('Tautan berkas belum tersedia. Silakan coba lagi.');
       }
+      setDownloadResult(res);
     } catch (err: any) {
       setErrorMessage(err.message || 'Gagal memproses pengunduhan');
     } finally {
@@ -134,9 +126,9 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ dataset, isOpen, o
               <div className="p-6 bg-emerald-50 rounded-xl border border-emerald-200 space-y-4">
                 <div className="text-center space-y-2">
                   <CheckCircle className="w-12 h-12 text-emerald-600 mx-auto" />
-                  <h4 className="text-base font-bold text-emerald-950">Pengunduhan Berhasil Diproses!</h4>
+                  <h4 className="text-base font-bold text-emerald-950">Berkas Siap Diunduh</h4>
                   <p className="text-xs text-emerald-800 max-w-md mx-auto">
-                    Berkas dataset format <strong className="uppercase">{downloadResult.format}</strong> sedang diunduh ke perangkat Anda dan aktivitas ini telah dicatat di database riwayat akun.
+                    Permohonan tercatat. Klik tombol di bawah untuk menyimpan berkas GeoJSON ke perangkat Anda.
                   </p>
                 </div>
 
@@ -164,13 +156,12 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ dataset, isOpen, o
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-2">
                   <a
-                    href={downloadResult.publicUrl || downloadResult.r2PublicUrl || downloadResult.downloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={downloadResult.downloadUrl}
+                    download
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition-colors shadow"
                   >
                     <Download className="w-4 h-4" />
-                    Unduh Ulang Berkas
+                    Unduh GeoJSON (.json)
                   </a>
                   <button
                     type="button"
@@ -200,18 +191,20 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ dataset, isOpen, o
                   {!isRestricted ? (
                     <>
                       <p className="text-[11px] text-emerald-800 leading-relaxed">
-                        Akses terbuka langsung dari CDN Cloudflare R2 tanpa memerlukan login atau sesi pengguna. File master geospasial siap diunduh secara instan untuk kebutuhan cepat.
+                        Unduh GeoJSON melalui server Ina-Geoportal tanpa login. Berkas akan tersimpan sebagai .json.
+                        {isWebSubset && ` Versi web ini memuat ${storageMapping.defaultFeatures.toLocaleString('id-ID')} dari ${storageMapping.totalFeatures.toLocaleString('id-ID')} fitur.`}
                       </p>
-                      <div className="flex items-center gap-2 pt-1">
-                        <a
-                          href={r2PublicUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition-colors text-xs shadow-sm"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>Unduh Langsung dari Cloud R2 (GeoJSON)</span>
-                        </a>
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {publicBrowserUrl ? (
+                          <a
+                            href={publicBrowserUrl}
+                            download
+                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition-colors text-xs shadow-sm"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            <span>Unduh GeoJSON (.json)</span>
+                          </a>
+                        ) : <span className="text-xs text-amber-800">Berkas belum tersedia untuk unduh langsung.</span>}
                         <span className="text-[10px] text-slate-500 italic">
                           (Tidak dicatat di riwayat akun)
                         </span>
@@ -238,7 +231,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ dataset, isOpen, o
                   </div>
 
                   <p className="text-[11px] text-slate-600 leading-relaxed">
-                    Pengunduhan resmi dengan format pilihan Anda. Aktivitas tercatat secara persisten di database akun Anda, memudahkan pelacakan lisensi dan akses unduh ulang di masa mendatang.
+                    Pengunduhan GeoJSON resmi tercatat di riwayat akun Anda.
                   </p>
 
                   <form onSubmit={handleProcessDownload} className="space-y-4">
@@ -247,24 +240,8 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ dataset, isOpen, o
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">
                         Pilih Format Berkas:
                       </label>
-                      <div className="grid grid-cols-3 gap-2">
-                        {availableFormats
-                          .filter((f) => ['geojson', 'shp', 'kml'].includes(f))
-                          .map((fmt) => (
-                            <button
-                              key={fmt}
-                              type="button"
-                              onClick={() => setSelectedFormat(fmt)}
-                              className={`py-2 px-3 text-xs font-bold rounded-lg border uppercase transition-all ${
-                                selectedFormat === fmt
-                                  ? 'border-[#1A3BAF] bg-blue-50 text-[#1A3BAF] ring-2 ring-blue-500/20'
-                                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                              }`}
-                            >
-                              {fmt === 'shp' ? 'Shapefile (.shp)' : fmt}
-                            </button>
-                          ))}
-                      </div>
+                      <div className="inline-flex px-3 py-2 text-xs font-bold rounded-lg border border-[#1A3BAF] bg-blue-50 text-[#1A3BAF]">GeoJSON (.json)</div>
+                      <p className="text-[11px] text-slate-500 mt-1">SHP dan KML belum tersedia sebagai berkas unduhan.</p>
                     </div>
 
                     {/* Purpose Field (Required for Restricted, Optional for Public) */}
