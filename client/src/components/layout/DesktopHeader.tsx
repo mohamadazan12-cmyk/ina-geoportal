@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import bigLogo from '../../assets/figma/logo_geospasial.png';
+import { UserAvatar } from '../common/UserAvatar';
 
 interface RouteMeta {
   title: string;
@@ -97,9 +98,9 @@ export const DesktopHeader: React.FC = () => {
       </div>
 
       {/* Right: Quick Search + Webmap CTA + Auth */}
-      <div className="flex items-center gap-2.5 xl:gap-3 shrink-0">
+      <div className="flex items-center gap-2 xl:gap-3 shrink-0">
         {/* Global Quick Search */}
-        <form onSubmit={handleQuickSearch} className="relative w-48 xl:w-60 2xl:w-72">
+        <form onSubmit={handleQuickSearch} className="relative w-36 xl:w-52 2xl:w-64">
           <div className="h-9 bg-slate-100/80 hover:bg-slate-100 focus-within:bg-white rounded-lg border border-slate-200/80 focus-within:border-[#1777FF] flex items-center px-3 transition-all">
             <Search className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
             <input
@@ -116,10 +117,12 @@ export const DesktopHeader: React.FC = () => {
         {!isWebmap && (
           <Link
             to="/webmap"
+            aria-label="Peta Interaktif"
+            title="Peta Interaktif"
             className="h-9 px-3 xl:px-3.5 rounded-lg bg-[#1777FF]/10 hover:bg-[#1777FF]/15 text-[#1777FF] text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
           >
             <Map className="w-3.5 h-3.5" />
-            <span>Peta Interaktif</span>
+            <span className="hidden xl:inline">Peta Interaktif</span>
           </Link>
         )}
 
@@ -137,21 +140,12 @@ export const DesktopHeader: React.FC = () => {
           <div className="relative" ref={userMenuRef}>
             <button
               type="button"
+              aria-label="Buka menu akun"
               onClick={() => setUserMenuOpen((prev) => !prev)}
               className="h-9 flex items-center gap-2 pl-1.5 pr-2.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 transition-colors"
             >
-              {user.avatarUrl ? (
-                <img
-                  src={user.avatarUrl}
-                  alt={user.name}
-                  className="w-6 h-6 rounded-full object-cover"
-                />
-              ) : (
-                <div className="w-6 h-6 rounded-full bg-[#1A3BAF] text-white flex items-center justify-center text-[11px] font-bold">
-                  {user.name?.charAt(0).toUpperCase() || 'U'}
-                </div>
-              )}
-              <span className="text-xs font-semibold text-[#1E1E1E] max-w-[110px] truncate">
+              <UserAvatar name={user.name} avatarUrl={user.avatarUrl} className="w-6 h-6 text-[11px]" />
+              <span className="hidden 2xl:block text-xs font-semibold text-[#1E1E1E] max-w-[110px] truncate">
                 {user.name}
               </span>
               <ChevronDown className="w-3.5 h-3.5 text-slate-400" />

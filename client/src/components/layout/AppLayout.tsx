@@ -43,7 +43,7 @@ export const AppLayout: React.FC = () => {
   }, [sidebarCollapsed]);
 
   return (
-    <div className="min-h-screen min-h-[100dvh] bg-[#F1F7FA] lg:bg-[#ECECEC] flex flex-col lg:flex-row antialiased overflow-x-hidden">
+    <div className="min-h-screen min-h-[100dvh] bg-[#F1F7FA] lg:bg-[#ECECEC] flex flex-col lg:flex-row antialiased overflow-x-clip">
       {/* Mobile Top Navigation (only < md / < 768px) */}
       <div className="md:hidden w-full max-w-[430px] min-[431px]:max-w-[640px] mx-auto bg-white border-x border-slate-200 shadow-xs">
         <FigmaHeader />

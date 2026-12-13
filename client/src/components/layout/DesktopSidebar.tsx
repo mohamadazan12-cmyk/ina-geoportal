@@ -20,6 +20,7 @@ import {
 import { useAuthStore } from '../../store/useAuthStore';
 import garudaLogo from '../../assets/figma/garuda_pancasila.png';
 import bigLogo from '../../assets/figma/logo_geospasial.png';
+import { UserAvatar } from '../common/UserAvatar';
 
 interface DesktopSidebarProps {
   collapsed: boolean;
@@ -103,7 +104,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
   return (
     <aside
       aria-label="Navigasi Sidebar Desktop"
-      className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen bg-[#00162A] border-r border-[#0E2742] z-40 transition-all duration-200 ease-out select-none overflow-x-hidden ${
+      className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-[100dvh] bg-[#00162A] border-r border-[#0E2742] z-40 transition-all duration-200 ease-out select-none overflow-x-clip ${
         collapsed ? 'w-[72px]' : 'w-[248px]'
       }`}
     >
@@ -240,17 +241,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              {user.avatarUrl ? (
-                <img
-                  src={user.avatarUrl}
-                  alt={user.name}
-                  className="w-8 h-8 rounded-full object-cover shrink-0 border border-[#1E3B5A]"
-                />
-              ) : (
-                <div className="w-8 h-8 rounded-full bg-[#1777FF] text-white flex items-center justify-center text-xs font-bold shrink-0">
-                  {user.name?.charAt(0).toUpperCase() || 'U'}
-                </div>
-              )}
+              <UserAvatar name={user.name} avatarUrl={user.avatarUrl} className="w-8 h-8 text-xs border border-[#1E3B5A]" />
               {!collapsed && (
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-white truncate">

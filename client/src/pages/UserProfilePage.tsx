@@ -4,6 +4,7 @@ import { Building2, Mail, Shield, LogOut, CheckCircle2, Bookmark, Download, User
 import { useAuthStore } from '../store/useAuthStore';
 import { userService } from '../services/userService';
 import { DownloadHistoryTable } from '../components/profile/DownloadHistoryTable';
+import { UserAvatar } from '../components/common/UserAvatar';
 import { BookmarksList } from '../components/profile/BookmarksList';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { resolveProviderBadge } from '../utils/providerIdentity';
@@ -104,17 +105,7 @@ export const UserProfilePage: React.FC = () => {
       {/* User Header Profile Card */}
       <div className="bg-white p-6 md:p-8 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          {user?.avatarUrl ? (
-            <img
-              src={user.avatarUrl}
-              alt={user.name || 'User Avatar'}
-              className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover shrink-0 shadow-md border-2 border-white ring-2 ring-slate-100"
-            />
-          ) : (
-            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#1A3BAF] text-white flex items-center justify-center text-2xl md:text-3xl font-bold shrink-0 shadow-md">
-              {user?.name?.charAt(0).toUpperCase() || 'U'}
-            </div>
-          )}
+          <UserAvatar name={user?.name} avatarUrl={user?.avatarUrl} className="w-16 h-16 md:w-20 md:h-20 text-2xl md:text-3xl shadow-md border-2 border-white ring-2 ring-slate-100" />
 
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">

@@ -18,6 +18,7 @@ import {
 import { useAuthStore } from '../../store/useAuthStore';
 import garudaLogo from '../../assets/figma/garuda_pancasila.png';
 import bigLogo from '../../assets/figma/logo_geospasial.png';
+import { UserAvatar } from '../common/UserAvatar';
 
 export const DesktopNavbar: React.FC = () => {
   const { user, isAuthenticated, logout } = useAuthStore();
@@ -292,17 +293,7 @@ export const DesktopNavbar: React.FC = () => {
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
                 className="flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-[#1A3BAF]/40 hover:shadow-xs transition-all active:scale-98"
               >
-                {user.avatarUrl ? (
-                  <img
-                    src={user.avatarUrl}
-                    alt={user.name || 'User'}
-                    className="w-7 h-7 rounded-full object-cover shrink-0"
-                  />
-                ) : (
-                  <div className="w-7 h-7 rounded-full bg-[#1A3BAF] text-white flex items-center justify-center font-bold text-xs shrink-0">
-                    {user.name?.charAt(0).toUpperCase() || 'U'}
-                  </div>
-                )}
+                <UserAvatar name={user.name} avatarUrl={user.avatarUrl} className="w-7 h-7 text-xs" />
                 <div className="flex flex-col text-left leading-none max-w-[120px]">
                   <span className="text-xs font-bold text-[#1E1E1E] truncate">{user.name}</span>
                   <span className="text-[10px] text-[#717171] mt-0.5 truncate">{user.role || 'Pengguna'}</span>
