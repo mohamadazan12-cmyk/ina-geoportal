@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import path from 'path';
 import { config } from '../config';
 import { getStorageDriver, toCanonicalKey, CANONICAL_KEYS_70 } from '../services/storage';
 import { sendSuccess, sendError } from '../utils/responseFormatter';
@@ -78,6 +79,12 @@ export async function streamR2Object(req: Request, res: Response): Promise<void>
     res.setHeader('X-Storage-Driver', driver.name);
     res.setHeader('X-Storage-Source', activeSource);
     res.setHeader('X-Canonical-Key', canonicalKey);
+
+    if (req.query.download === '1') {
+      const fileName = path.basename(canonicalKey).replace(/[^a-zA-Z0-9._-]/g, '_');
+      res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+      res.setHeader('Cache-Control', 'private, no-store');
+    }
 
     if (req.method === 'OPTIONS') {
       res.status(204).end();

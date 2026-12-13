@@ -25,6 +25,7 @@ import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { DownloadModal } from '../components/catalog/DownloadModal';
 import { ErrorBoundary } from '../components/common/ErrorBoundary';
 import { formatDate } from '../utils/formatters';
+import { getBrowserDownloadUrl } from '../constants/r2Storage';
 
 const MapBoundsUpdater: React.FC<{ geojson: any }> = ({ geojson }) => {
   const map = useMap();
@@ -122,7 +123,6 @@ export const DatasetDetailPage: React.FC = () => {
   }
 
   const isRestricted = dataset.accessType === 'restricted';
-  const formats = dataset.formatList.split(',').map((f: string) => f.trim().toUpperCase());
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8 select-none space-y-6">
@@ -199,18 +199,16 @@ export const DatasetDetailPage: React.FC = () => {
             className="w-full sm:w-auto px-6 h-11 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 active:scale-98"
           >
             <Download className="w-4 h-4" />
-            <span>Unduh Dataset ({formats.join(', ')})</span>
+            <span>Unduh Dataset (GeoJSON)</span>
           </button>
 
-          {!isRestricted && (dataset.publicDownloadUrl || dataset.r2PublicUrl) && (
+          {!isRestricted && getBrowserDownloadUrl(dataset.id, dataset.remoteKey) && (
             <a
-              href={dataset.publicDownloadUrl || dataset.r2PublicUrl || undefined}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={getBrowserDownloadUrl(dataset.id, dataset.remoteKey) || undefined}
               className="w-full sm:w-auto px-5 h-11 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 active:scale-98"
             >
               <Download className="w-4 h-4" />
-              <span>Unduh Langsung (R2 Public)</span>
+              <span>Unduh GeoJSON</span>
             </a>
           )}
         </div>

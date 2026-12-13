@@ -179,6 +179,15 @@ describe('Phase 16.7 — Cloudflare R2 Runtime Integration Tests', () => {
   // 4. Dedicated Storage Proxy & CORS Endpoints
   // ==========================================================================
   describe('4. Dedicated Storage Proxy & CORS Headers', () => {
+    it('HEAD download=1 should advertise a downloadable GeoJSON attachment', async () => {
+      const res = await request(app)
+        .head('/api/v1/storage/r2/geojson/web/real_tutupan_lahan.json?download=1');
+
+      expect(res.status).toBe(200);
+      expect(res.headers['content-disposition']).toBe('attachment; filename="real_tutupan_lahan.json"');
+      expect(Number(res.headers['content-length'])).toBeGreaterThan(0);
+    });
+
     it('GET /api/v1/storage/status should report R2 runtime configuration', async () => {
       const res = await request(app).get('/api/v1/storage/status');
       expect(res.status).toBe(200);
