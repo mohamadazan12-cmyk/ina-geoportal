@@ -198,7 +198,7 @@ export const LoginPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@email.com"
-                className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1A3BAF] bg-white transition-all placeholder:text-slate-400"
+                className="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl border border-slate-500 focus:outline-none focus:ring-2 focus:ring-[#1A3BAF] bg-white transition-all placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -224,7 +224,7 @@ export const LoginPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-10 py-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1A3BAF] bg-white transition-all placeholder:text-slate-400"
+                className="w-full pl-9 pr-10 py-2.5 text-xs rounded-xl border border-slate-500 focus:outline-none focus:ring-2 focus:ring-[#1A3BAF] bg-white transition-all placeholder:text-slate-400"
               />
               <button
                 type="button"
